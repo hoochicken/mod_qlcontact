@@ -7,6 +7,7 @@ class Category
     private int $id;
     private string $title;
     private string $description;
+    /** @var Contact[] */
     private array $contacts = [];
 
     public function __construct(int $id, string $title, string $description)
@@ -16,11 +17,13 @@ class Category
         $this->description = $description;
     }
 
+    /**
+     * Builds a category from a database row; NULL columns become ''.
+     */
     public static function init(array $data): self
     {
-        return new self((int)$data['id'], $data['title'], $data['description']);
+        return new self((int) ($data['id'] ?? 0), (string) ($data['title'] ?? ''), (string) ($data['description'] ?? ''));
     }
-
 
     public function getId(): int
     {
@@ -52,6 +55,9 @@ class Category
         $this->description = $description;
     }
 
+    /**
+     * @return Contact[]
+     */
     public function getContacts(): array
     {
         return $this->contacts;
@@ -62,9 +68,12 @@ class Category
         return count($this->contacts) > 0;
     }
 
+    /**
+     * @param Contact[] $contacts
+     */
     public function setContacts(array $contacts): void
     {
-        $this->contacts = $contacts;
+        $this->contacts = array_values($contacts);
     }
 
     public function setContact(Contact $contact): void

@@ -6,7 +6,6 @@
     <authorEmail>info@ql.de</authorEmail>
     <authorUrl>web</authorUrl>
     <copyright>(C) 2026 ql.de</copyright>
-    <copyright>(C) 2026 ql.de</copyright>
     <license>GNU General Public License version 2 or later</license>
     <namespace path="src">Hoochicken\Module\Qlcontact</namespace>
     <version>1.0.0</version>
@@ -19,9 +18,7 @@
     <files>
         <folder module="mod_qlcontact">services</folder>
         <folder>_jupdate</folder>
-        <folder>assets</folder>
         <folder>language</folder>
-        <folder>services</folder>
         <folder>src</folder>
         <folder>tmpl</folder>
         <file>mod_qlcontact.xml</file>
@@ -30,10 +27,10 @@
         <language tag="en-GB">language/en-GB/mod_qlcontact.ini</language>
         <language tag="en-GB">language/en-GB/mod_qlcontact.sys.ini</language>
     </languages>
-    <media destination="mod_qlcontact" folder="media">
-        <filename>assets/joomla.asset.json</filename>
-        <filename>assets/css/styles.css</filename>
-        <filename>assets/js/script.js</filename>
+    <media destination="mod_qlcontact" folder="assets">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
     </media>
     <config>
         <fields name="params">

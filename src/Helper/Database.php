@@ -2,15 +2,27 @@
 
 namespace Hoochicken\Module\Qlcontact\Site\Helper;
 
-use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseInterface;
 
 class Database
 {
-    private DatabaseDriver $db;
+    private const CONTACT_COLUMNS = [
+        'id',
+        'catid',
+        'name',
+        'con_position AS position',
+        'mobile',
+        'telephone',
+        'email_to AS email',
+        'misc',
+        'image',
+    ];
+
+    private DatabaseInterface $db;
 
     private MessageCollection $sqls;
 
-    public function __construct(DatabaseDriver $db, MessageCollection $sqls)
+    public function __construct(DatabaseInterface $db, MessageCollection $sqls)
     {
         $this->db = $db;
         $this->sqls = $sqls;
@@ -18,6 +30,9 @@ class Database
 
     public function getCategoryById(int $categoryId): ?Category
     {
+        if ($categoryId <= 0) {
+            return null;
+        }
         $query = $this->db->getQuery(true);
         $query
             ->select(['id', 'title', 'description'])
@@ -41,6 +56,9 @@ class Database
      */
     public function getSubcategories(int $category): array
     {
+        if ($category <= 0) {
+            return [];
+        }
         $query = $this->db->getQuery(true);
         $query
             ->select(['id', 'title', 'description'])
@@ -48,10 +66,11 @@ class Database
             ->where([
                 'parent_id = ' . $category,
                 'published = 1'
-            ]);
+            ])
+            ->order('lft ASC');
         $this->db->setQuery($query);
         $this->sqls->add(new MessageItem((string)$query));
-        $data = $this->db->loadAssocList();
+        $data = $this->db->loadAssocList() ?: [];
         return array_map(fn($item) => Category::init($item), $data);
     }
 
@@ -61,48 +80,33 @@ class Database
      */
     public function getContactsByCategoryId(array $categories): array
     {
+        $categories = array_values(array_unique(array_filter(array_map('intval', $categories), fn(int $id) => $id > 0)));
         if (empty($categories)) {
             return [];
         }
         $query = $this->db->getQuery(true);
         $query
-            ->select([
-                'id',
-                'catid',
-                'name',
-                'con_position AS position',
-                'mobile',
-                'telephone',
-                'email_to AS email',
-                'misc',
-                'image',
-            ])
+            ->select(self::CONTACT_COLUMNS)
             ->from('#__contact_details')
             ->where([
                 sprintf('catid IN(%s)', implode(',', $categories)),
                 'published = 1'
-            ]);
+            ])
+            ->order('ordering ASC');
         $this->db->setQuery($query);
         $this->sqls->add(new MessageItem((string)$query));
-        $data = $this->db->loadAssocList();
+        $data = $this->db->loadAssocList() ?: [];
         return array_map(fn($item) => Contact::init($item), $data);
     }
 
     public function getContactById(int $id): ?Contact
     {
+        if ($id <= 0) {
+            return null;
+        }
         $query = $this->db->getQuery(true);
         $query
-            ->select([
-                'id',
-                'catid',
-                'name',
-                'con_position AS position',
-                'mobile',
-                'telephone',
-                'email_to AS email',
-                'misc',
-                'image',
-            ])
+            ->select(self::CONTACT_COLUMNS)
             ->from('#__contact_details')
             ->where([
                 sprintf('id = %d', $id),

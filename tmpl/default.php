@@ -23,7 +23,9 @@ use Joomla\Registry\Registry;
 
 defined('_JEXEC') or die;
 
-Factory::getApplication()->getDocument()->getWebAssetManager()->registerAndUseStyle('module.qlcontact.styles', 'media/mod_qlcontact/css/styles.css');
+Factory::getApplication()->getDocument()->getWebAssetManager()->registerAndUseStyle('module.qlcontact.styles', 'mod_qlcontact/styles.css');
+
+$e = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 ?>
 <div class="qlcontact content">
 <?php

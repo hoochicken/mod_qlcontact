@@ -1,5 +1,25 @@
 {
+    "name": "hoochicken/mod_qlcontact",
+    "description": "Joomla module displaying contacts of com_contact",
+    "type": "joomla-module",
+    "license": "GPL-2.0-or-later",
     "require": {
-        "rector/rector": "^0.17.2"
+        "php": ">=8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "rector/rector": "^2.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hoochicken\\Module\\Qlcontact\\Site\\": "src/",
+            "Hoochicken\\Module\\Qlcontact\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
     }
 }
