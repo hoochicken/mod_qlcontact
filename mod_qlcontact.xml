@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="module" version="6" client="site" method="upgrade">
     <name>MOD_QLCONTACT_TITLE</name>
-    <creationDate>Today</creationDate>
+    <creationDate>2026-11-28</creationDate>
     <author>Hoochicken</author>
     <authorEmail>info@ql.de</authorEmail>
-    <authorUrl>web</authorUrl>
+    <authorUrl>https://ql.de</authorUrl>
     <copyright>(C) 2026 ql.de</copyright>
     <license>GNU General Public License version 2 or later</license>
     <namespace path="src">Hoochicken\Module\Qlcontact</namespace>

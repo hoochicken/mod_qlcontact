@@ -4,11 +4,11 @@
 		<client>site</client>
 		<type>module</type>
 		<element>qlcontact</element>
-		<version>1.4.1</version>
-		<description>qlcontact displays contents of a database table</description>
+		<version>1.0.0</version>
+		<description>qlcontact displays contacts of com_contact (single contact, category, subcategories)</description>
 		<infourl title="ql.de - Blackforest Software">https://ql.de</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/hoochicken/mod_qlcontact/archive/refs/tags/v1.4.1.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/hoochicken/mod_qlcontact/archive/refs/tags/v1.0.0.zip</downloadurl>
 		</downloads>
 		<tags>
 			<tag>stable</tag>
@@ -16,6 +16,6 @@
 		<maintainer>Dr. Mareike Riegel</maintainer>
 		<maintainerurl>http://ql.de</maintainerurl>
 		<section>Updates</section>
-		<targetplatform name="joomla" version="4.*"/>
+		<targetplatform name="joomla" version="(5|6)\..*"/>
 	 </update>
  </updates>
