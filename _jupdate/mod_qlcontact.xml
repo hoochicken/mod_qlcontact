@@ -3,7 +3,7 @@
 		<name>qlcontact</name>
 		<client>site</client>
 		<type>module</type>
-		<element>qlcontact</element>
+		<element>mod_qlcontact</element>
 		<version>1.0.0</version>
 		<description>qlcontact displays contacts of com_contact (single contact, category, subcategories)</description>
 		<infourl title="ql.de - Blackforest Software">https://ql.de</infourl>
